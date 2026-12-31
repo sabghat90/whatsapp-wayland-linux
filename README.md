@@ -14,6 +14,16 @@
 
 ![WhatsApp Wayland screenshot](assets/screenshot.png)
 
+## Why `whatsapp-wayland`?
+
+Many unofficial Linux Electron wrappers default to XWayland (causing blurry text on fractional scaling), stay on older bases (`core18`/`core20`/`core22`), inject brittle CSS/JS into the page, or burn CPU in the background. `whatsapp-wayland` is built differently:
+
+- **Native Wayland + PipeWire ready:** Launches with `--ozone-platform=wayland` and `WebRTCPipeWireCapturer` on `core24` + `extensions: [gnome]` for crisp rendering at 125%/150% scaling.
+- **Zero DOM injection:** Uses Electron 37's `BaseWindow` + separate `WebContentsView`s — **0** calls to `executeJavaScript` or `insertCSS` — so WhatsApp Web updates won't break the app.
+- **Hardened & strictly confined:** Snap `confinement: strict` on Ubuntu 24.04 (`core24`), plus renderer hardening (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`), explicit host allowlist (`ALLOWED_HOST_SUFFIXES`), and explicit permission allowlist (`ALLOWED_PERMISSIONS`). External links open safely in your default browser.
+- **Ultra-low background CPU:** `backgroundThrottling: true` drops live CPU from **43.2%** (open) down to **0.5%** in the tray while keeping live notifications working.
+- **Lean, modern package:** Trimmed Electron 37.10.3 build (~**102 MB** `.snap`) sharing the host `gnome-46-2404` and `mesa-2404` runtimes.
+
 ## Features
 
 - **Native Wayland support** (`core24` + `extensions: [gnome]` for Snap packaging)

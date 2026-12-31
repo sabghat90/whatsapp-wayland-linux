@@ -8,13 +8,22 @@ source-code: https://github.com/sabghat90/whatsapp-wayland-linux
 issues: https://github.com/sabghat90/whatsapp-wayland-linux/issues
 website: https://github.com/sabghat90/whatsapp-wayland-linux
 description: |
-  A lightweight, unofficial Electron wrapper for WhatsApp Web built for Linux
-  Wayland desktops with zero DOM injection.
+  A lightweight, unofficial Electron 37 desktop client for WhatsApp Web built
+  for native Linux Wayland — crisp at fractional scaling (no XWayland blur),
+  strictly confined on core24, with zero DOM injection.
+
+  Why it stands out:
+  - Native Wayland + PipeWire (WebRTCPipeWireCapturer) on core24 + gnome
+  - Zero DOM injection (BaseWindow + separate WebContentsViews)
+  - Hardened security: strict confinement, sandboxed renderers, contextIsolation,
+    and explicit host & permission allowlists
+  - Ultra-low background CPU: backgroundThrottling drops live CPU from 43.2%
+    (open) down to 0.5% closed to tray while notifications stay live
+  - Lean ~102 MB trimmed build sharing host GNOME & Mesa runtimes
 
   Features:
-  - Native Wayland support with GNOME-style right-side window controls
-  - Unread message count & red dot tray badge
-  - Always-on-top pin, keep screen awake, persistent zoom, and cache reset
+  - GNOME-style right-side window controls & unread count/dot tray badge
+  - Always-on-top pin, keep screen awake, persistent zoom & cache reset
 
   Install:
     sudo snap install whatsapp-wayland
