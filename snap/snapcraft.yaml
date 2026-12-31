@@ -53,6 +53,19 @@ parts:
     plugin: dump
     source: .
     source-type: local
+    build-packages:
+      - curl
+      - unzip
+    override-build: |
+      craftctl default
+      if [ ! -x "$CRAFT_PART_INSTALL/node_modules/electron/dist/electron" ]; then
+        mkdir -p "$CRAFT_PART_INSTALL/node_modules/electron/dist"
+        curl -fL "https://github.com/electron/electron/releases/download/v37.10.3/electron-v37.10.3-linux-x64.zip" -o /tmp/electron.zip
+        unzip -q -o /tmp/electron.zip -d "$CRAFT_PART_INSTALL/node_modules/electron/dist"
+        printf 'electron' > "$CRAFT_PART_INSTALL/node_modules/electron/path.txt"
+        chmod +x "$CRAFT_PART_INSTALL/node_modules/electron/dist/electron"
+        rm -f /tmp/electron.zip
+      fi
     stage-packages:
       - libasound2t64
       - libatk1.0-0t64
