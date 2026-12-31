@@ -16,6 +16,22 @@ description: |
   - Unread message count & red dot tray badge
   - Always-on-top pin, keep screen awake, persistent zoom, and cache reset
 
+  Install:
+    sudo snap install whatsapp-wayland
+
+  Optional permissions (for voice/video calls):
+    sudo snap connect whatsapp-wayland:camera
+    sudo snap connect whatsapp-wayland:audio-record
+    sudo snap connect whatsapp-wayland:screen-inhibit-control
+
+  Update:
+    sudo snap refresh whatsapp-wayland
+
+  Keyboard shortcuts:
+    Ctrl+= / Ctrl+- / Ctrl+0  Zoom in / out / reset
+    Ctrl+R                    Reload
+    Ctrl+Q                    Quit completely
+
 grade: stable
 confinement: strict
 license: MIT
