@@ -1,7 +1,12 @@
 name: whatsapp-wayland
+title: WhatsApp Wayland
 base: core24
 version: "1.0.0"
 summary: Unofficial WhatsApp desktop client for Linux with native Wayland support
+icon: snap/gui/icon.png
+source-code: https://github.com/sabghat90/whatsapp-wayland-linux
+issues: https://github.com/sabghat90/whatsapp-wayland-linux/issues
+website: https://github.com/sabghat90/whatsapp-wayland-linux
 description: |
   A lightweight, unofficial Electron wrapper for WhatsApp Web built for Linux
   Wayland desktops with zero DOM injection.
