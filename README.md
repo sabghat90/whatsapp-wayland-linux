@@ -43,6 +43,17 @@ snapcraft register whatsapp-wayland
 snapcraft upload --release=edge whatsapp-wayland_1.0.0_amd64.snap
 ```
 
+## Resource Usage (Measured)
+
+Measured on a 4-core Linux Wayland system (real RAM from cgroup v2 `memory.stat` `anon` + `shmem`; CPU from a 2s `/proc` sample on a 400% max 4-core scale) with `backgroundThrottling: true` enabled:
+
+| State | Processes | Real RAM | Live CPU% |
+| :--- | ---: | ---: | ---: |
+| **Open (active window)** | 8 | 611.4 MiB | 43.2% |
+| **Closed to tray (background)** | 8 | 613.9 MiB | **0.5%** |
+
+> Across all 6 `*-wayland` snaps running simultaneously, closing them to the tray dropped combined live CPU from **51.3% → 2.6%** (~95% reduction, <0.7% of total 4-core capacity).
+
 ## Disclaimer
 
 Unofficial community wrapper around `web.whatsapp.com`. Not affiliated with or endorsed by Meta Platforms, Inc. or WhatsApp LLC.
