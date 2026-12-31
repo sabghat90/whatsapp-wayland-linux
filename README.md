@@ -9,6 +9,9 @@
 
 [![Get it from the Snap Store](https://snapcraft.io/en/light/install.svg)](https://snapcraft.io/whatsapp-wayland)
 
+[![whatsapp-wayland](https://snapcraft.io/whatsapp-wayland/badge.svg)](https://snapcraft.io/whatsapp-wayland)
+[![whatsapp-wayland](https://snapcraft.io/whatsapp-wayland/trending.svg?name=0)](https://snapcraft.io/whatsapp-wayland)
+
 ## Features
 
 - **Native Wayland support** (`core24` + `extensions: [gnome]` for Snap packaging)
