@@ -1,0 +1,15 @@
+{
+  "name": "whatsapp-wayland",
+  "version": "1.0.0",
+  "description": "Unofficial WhatsApp desktop client for Linux with native Wayland/PipeWire support",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron --no-sandbox .",
+    "start:wayland": "electron --no-sandbox --ozone-platform=wayland --enable-features=WebRTCPipeWireCapturer --enable-webrtc-pipewire-capturer .",
+    "start:x11": "electron --no-sandbox --ozone-platform=x11 --enable-features=WebRTCPipeWireCapturer ."
+  },
+  "devDependencies": {
+    "electron": "^37.0.0"
+  }
+}

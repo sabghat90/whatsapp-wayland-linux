@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WhatsApp Wayland
+Comment=Unofficial WhatsApp desktop client for Linux
+Exec=whatsapp-wayland %U
+Icon=${SNAP}/usr/share/icons/hicolor/256x256/apps/whatsapp-wayland.png
+Terminal=false
+Type=Application
+Categories=Network;InstantMessaging;Chat;
+StartupWMClass=whatsapp-wayland
